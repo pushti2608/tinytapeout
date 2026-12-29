@@ -3,7 +3,7 @@ project:
   title:        "tinytapeout"      
   author:       "Pushti"       
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  description:  "Reprogrammable protocol engine: a tiny 12-bit programmable I/O core that can run UART, SPI and I2C from a serial-loaded program."      # One line description of what your project does
   language:     "Verilog" 
   clock_hz:     10000      # Clock frequency in Hz (or 0 if not applicable)
 
