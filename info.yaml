@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      tinytapeout
-  author:       ""      Pushti 
+  title:        "tinytapeout"      
+  author:       "Pushti"       
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  ""      # One line description of what your project does
   language:     "Verilog" 
