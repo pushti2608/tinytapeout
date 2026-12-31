@@ -1,8 +1,9 @@
 `default_nettype none
 
+// ---------------------------------------------------------------------------
 // Program counter: holds the current line number.
 // Priority: reset > stall > jump > +1
-
+// ---------------------------------------------------------------------------
 module pc (
   input  wire       clk,
   input  wire       rst_n,
@@ -87,7 +88,15 @@ module tt_um_protocol_emulator (
   wire [7:0] in_s     = sync2[7:0];
   wire       ld_data  = sync2[9];
   wire       ld_en    = sync2[8];
-  wire       run      = !ld_en;
+
+  // The chip stays idle after reset until a program has been loaded, so it
+  // never executes uninitialised memory.
+  reg loaded;
+  always @(posedge clk) begin
+    if (!rst_n)     loaded <= 1'b0;
+    else if (ld_en) loaded <= 1'b1;
+  end
+  wire       run      = !ld_en && loaded;
 
   // ---- loader: serial 12-bit words into program memory ----
   reg [11:0] mem [0:15];
