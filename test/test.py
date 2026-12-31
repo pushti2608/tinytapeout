@@ -26,9 +26,11 @@ async def start(dut):
     dut.ui_in.value = 0xFF
     dut.uio_in.value = 0
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 5)
+    # Hold reset long enough to flush the unknown (X) startup values that a
+    # gate-level simulation begins with, as the Tiny Tapeout template does.
+    await ClockCycles(dut.clk, 10)
     dut.rst_n.value = 1
-    await ClockCycles(dut.clk, 2)
+    await ClockCycles(dut.clk, 5)
 
 
 async def load_program(dut, words):
