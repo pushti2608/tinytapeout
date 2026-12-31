@@ -64,8 +64,13 @@ async def send_uart_byte(dut, data):
 @cocotb.test()
 async def test_idle_high_after_reset(dut):
     await start(dut)
-    assert int(dut.uo_out.value) == 0xFF, "outputs should idle high after reset"
-    assert int(dut.uio_oe.value) == 0, "uio pins are all inputs"
+    # No program has been loaded, so the chip must stay idle with outputs high.
+    await ClockCycles(dut.clk, 30)
+    out = dut.uo_out.value
+    assert out.is_resolvable, f"uo_out has unknown bits: {out}"
+    assert int(out) == 0xFF, f"outputs should idle high after reset, got {out}"
+    oe = dut.uio_oe.value
+    assert oe.is_resolvable and int(oe) == 0, f"uio pins are all inputs, got {oe}"
 
 
 @cocotb.test()
